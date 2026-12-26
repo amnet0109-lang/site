@@ -18,13 +18,14 @@ hr{border:0;border-top:1px solid #ccd8da;margin:3em 0}
 <body>
 <section lang="ja">
 <h1>BLE Transmit Scope プライバシーポリシー</h1>
-<p class="meta">施行日：2026年12月19日 ／ 提供者：KNights ／ <a href="#en">English</a></p>
+<p class="meta">施行日：2026年12月26日 ／ 提供者：KNights ／ <a href="#en">English</a></p>
 
 <h2>1. 概要</h2>
-<p>BLE Transmit Scope（パッケージ名 com.knights.bleadvertisingscope、以下「本アプリ」）は、端末から Bluetooth Low Energy（BLE）の広告（ビーコン信号）を送信し、別の端末で正しく受信できるかを確かめるための開発・テスト用アプリです。本アプリ自体は、利用者の情報を開発者のサーバーへ送信しません。アカウント登録も不要です。ただし、広告の表示（Google AdMob）のために、Google のサービスがネットワーク通信を行います。</p>
+<p>BLE Transmit Scope（パッケージ名 com.knights.bleadvertisingscope、以下「本アプリ」）は、端末から Bluetooth Low Energy（BLE）の広告（ビーコン信号）を送信し、別の端末で正しく受信できるかを確かめるための開発・テスト用アプリです。本アプリ自体は、利用者の情報を開発者のサーバーへ送信しません。アカウント登録も不要です。ただし、広告の表示（Google AdMob）とアプリ内購入（Google Play 課金）のために、Google のサービスがネットワーク通信を行います。</p>
 
 <h2>2. Bluetooth の利用と送信される内容</h2>
 <p>本アプリは Android 12 以降では「付近のデバイス」の権限（BLUETOOTH_ADVERTISE・BLUETOOTH_CONNECT）を、Android 11 では Bluetooth の権限を使い、Bluetooth の状態確認と BLE 広告の送信を行います。送信は利用者が「送信を開始」を押したときだけ行い、設定した時間が過ぎるか、停止を押すか、本アプリを閉じると止まります。</p>
+<p>「長時間送信」を選んだときだけは、画面を消しても、ほかのアプリを開いても送信を続けるため、通知を表示する前面サービス（種類: 接続されたデバイス）と、端末のスリープ中も動作を続ける権限（WAKE_LOCK）を使います。送信中は通知が出続け、通知または本アプリから止められます。設定した時間が過ぎると自動で止まります。Android 13 以降では、この通知のために通知の許可（POST_NOTIFICATIONS）を求めます。</p>
 <p>送信中は、利用者が選んだ内容（iBeacon の UUID・Major・Minor、Service UUID、Manufacturer Data、Service Data、設定によっては端末名など）が電波として周囲に送られ、近くの対応端末が受信できます。個人を特定する情報を送信内容に入れないようご注意ください。本アプリは位置情報を取得せず、周囲の端末の検索（スキャン）も行いません。</p>
 <p>「照合値をコピー」などのコピー操作を行うと、受信側で照合するための値が端末のクリップボードに入ります。</p>
 
@@ -33,12 +34,12 @@ hr{border:0;border-top:1px solid #ccd8da;margin:3em 0}
 <ul>
 <li>送信プリセット（名前と送信内容・送信設定）</li>
 <li>送信履歴（開始・停止の時刻、送信した内容の要約、結果）</li>
-<li>アプリの設定（表示モード、画面の表示、広告の同意状況など）</li>
+<li>アプリの設定（表示モード、画面の表示、広告の同意状況など）、無料版の利用回数と初めて開いた日、Pro 版の購入状態</li>
 </ul>
 <p>これらは開発者へ送信されず、バックアップの対象にもなりません。プリセットはアプリ内で削除でき、Android のアプリ設定でストレージを消去するか、アプリを削除するとすべて消去されます。</p>
 
 <h2>4. 広告(AdMob)と第三者</h2>
-<p>本アプリは Google AdMob により広告を表示します（送信中は表示しません）。AdMob SDK は、Google のポリシーに従い、次の情報を取得・利用することがあります。</p>
+<p>本アプリの無料版は Google AdMob により広告を表示します（送信中は表示しません。Pro 版では表示しません）。AdMob SDK は、Google のポリシーに従い、次の情報を取得・利用することがあります。</p>
 <ul>
 <li>端末識別子（広告 ID を含む）</li>
 <li>IP アドレスに基づくおおまかな位置情報</li>
@@ -48,16 +49,19 @@ hr{border:0;border-top:1px solid #ccd8da;margin:3em 0}
 <p>これらは広告の配信・計測、分析、不正防止などの目的で Google により処理されます。本アプリの送信内容や履歴を AdMob に渡すことはありません。本アプリは広告 ID の権限（AD_ID）を宣言しています。EEA・英国などでは、Google UMP により同意の確認を表示し、アプリのメニュー「広告のプライバシー設定」から変更できます。広告のパーソナライズは端末の設定（Google 設定の広告）からも変更できます。</p>
 <p>詳細：<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a> ／ <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google のパートナーのサイトやアプリからの情報の使用</a></p>
 
-<h2>5. 他のアプリへの移動</h2>
+<h2>5. 購入（Google Play）</h2>
+<p>Pro 版（買い切り）の購入は Google Play 課金で処理されます。決済情報は Google が管理し、本アプリや開発者が受け取ることはありません。本アプリは購入状態の確認だけを行います。</p>
+
+<h2>6. 他のアプリへの移動</h2>
 <p>「他の計測アプリを見る」から同じシリーズのアプリを開くと、そのアプリ、または Google Play のページが開きます。移動先での取り扱いは、各アプリ・サービスのポリシーに従います。</p>
 
-<h2>6. 子ども</h2>
+<h2>7. 子ども</h2>
 <p>本アプリは13歳未満の子どもを対象としておらず、13歳未満の方から意図的に個人情報を収集することはありません。</p>
 
-<h2>7. 問い合わせ</h2>
+<h2>8. 問い合わせ</h2>
 <p>ご質問・ご要望は次の宛先までご連絡ください。<br>KNights ／ <a href="mailto:amnet0109@gmail.com">amnet0109@gmail.com</a><br>ウェブサイト：<a href="https://amnet0109-lang.github.io/">https://amnet0109-lang.github.io/</a></p>
 
-<h2>8. 改定</h2>
+<h2>9. 改定</h2>
 <p>本ポリシーは、法令や機能の変更に応じて改定することがあります。重要な変更は本ページで告知し、施行日を更新します。</p>
 </section>
 
@@ -65,13 +69,14 @@ hr{border:0;border-top:1px solid #ccd8da;margin:3em 0}
 
 <section lang="en" id="en">
 <h1>BLE Transmit Scope Privacy Policy</h1>
-<p class="meta">Effective: December 19, 2026 / Provider: KNights</p>
+<p class="meta">Effective: December 26, 2026 / Provider: KNights</p>
 
 <h2>1. Overview</h2>
-<p>BLE Transmit Scope (package com.knights.bleadvertisingscope, "the app") is a development and testing tool that sends Bluetooth Low Energy (BLE) advertisements (beacon signals) from your phone so you can check whether another device receives them correctly. The app itself does not send your information to the developer's servers, and no account is required. However, Google services used for ads (Google AdMob) use the network.</p>
+<p>BLE Transmit Scope (package com.knights.bleadvertisingscope, "the app") is a development and testing tool that sends Bluetooth Low Energy (BLE) advertisements (beacon signals) from your phone so you can check whether another device receives them correctly. The app itself does not send your information to the developer's servers, and no account is required. However, Google services used for ads (Google AdMob) and in-app purchases (Google Play Billing) use the network.</p>
 
 <h2>2. Bluetooth use and what is transmitted</h2>
 <p>On Android 12 and later the app uses the Nearby devices permission (BLUETOOTH_ADVERTISE, BLUETOOTH_CONNECT), and on Android 11 the Bluetooth permissions, to check the Bluetooth state and send BLE advertisements. It transmits only after you tap "Start sending", and stops when the set time runs out, when you tap stop, or when you leave the app.</p>
+<p>Only when you choose "Long send", the app keeps sending with the screen off or while you use other apps. For this it uses a foreground service with a notification (type: connected device) and the WAKE_LOCK permission to keep running while the device sleeps. The notification stays visible while sending, and you can stop from the notification or the app. Sending stops automatically when the set time runs out. On Android 13 and later the app asks for the notification permission (POST_NOTIFICATIONS) for this notification.</p>
 <p>While sending, the content you choose (iBeacon UUID, Major and Minor, Service UUID, Manufacturer Data, Service Data and, depending on your settings, the device name) is broadcast over the air and can be received by nearby compatible devices. Please do not put personally identifiable information into the content you send. The app does not access your location and does not scan for nearby devices.</p>
 <p>When you use a copy action such as "Copy expected values", the values for checking on the receiver are placed on your device's clipboard.</p>
 
@@ -80,12 +85,12 @@ hr{border:0;border-top:1px solid #ccd8da;margin:3em 0}
 <ul>
 <li>Send presets (name, content and transmission settings)</li>
 <li>Send history (start and stop times, a summary of what was sent, and the result)</li>
-<li>App settings (mode, display setting, ad consent state)</li>
+<li>App settings (mode, display setting, ad consent state), free-version usage counts and the date of first use, and Pro purchase state</li>
 </ul>
 <p>This data is not sent to the developer and is not backed up. You can delete presets in the app, and everything is removed when you clear the app's storage in Android settings or uninstall the app.</p>
 
 <h2>4. Ads (AdMob) and third parties</h2>
-<p>The app shows ads through Google AdMob (not while sending). In accordance with Google's policies, the AdMob SDK may collect and use:</p>
+<p>The free version of the app shows ads through Google AdMob (not while sending, and never in Pro). In accordance with Google's policies, the AdMob SDK may collect and use:</p>
 <ul>
 <li>Device identifiers, including the advertising ID</li>
 <li>Approximate location derived from your IP address</li>
@@ -95,16 +100,19 @@ hr{border:0;border-top:1px solid #ccd8da;margin:3em 0}
 <p>Google processes this for advertising and measurement, analytics, and fraud prevention and security. The content you send and your history are never passed to AdMob. The app declares the advertising ID permission (AD_ID). In the EEA, the UK and similar regions, a consent prompt is shown using Google's UMP and can be changed from the app menu ("Ad privacy settings"). You can also manage ad personalization in your device's Google settings.</p>
 <p>See: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> / <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a></p>
 
-<h2>5. Opening other apps</h2>
+<h2>5. Purchases (Google Play)</h2>
+<p>The Pro upgrade (one-time purchase) is processed by Google Play Billing. Payment details are handled by Google and are never received by the app or the developer. The app only checks whether Pro has been purchased.</p>
+
+<h2>6. Opening other apps</h2>
 <p>When you open an app of the same series from "See other measuring apps", that app or its Google Play page opens. How it handles information is governed by its own policy.</p>
 
-<h2>6. Children</h2>
+<h2>7. Children</h2>
 <p>The app is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
 
-<h2>7. Contact</h2>
+<h2>8. Contact</h2>
 <p>KNights / <a href="mailto:amnet0109@gmail.com">amnet0109@gmail.com</a><br>Website: <a href="https://amnet0109-lang.github.io/">https://amnet0109-lang.github.io/</a></p>
 
-<h2>8. Changes</h2>
+<h2>9. Changes</h2>
 <p>We may update this policy to reflect legal or feature changes. Material changes will be posted on this page together with an updated effective date.</p>
 </section>
 </body>
